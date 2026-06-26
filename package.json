@@ -1,0 +1,15 @@
+{
+  "name": "autotraderbookmarklet",
+  "version": "1.0.0",
+  "main": "scrape.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "bookmarklet -d scrape.js out.html"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bookmarklet": "^3.0.0"
+  }
+}
