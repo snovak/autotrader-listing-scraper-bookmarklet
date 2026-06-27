@@ -24,11 +24,12 @@ function getTrimAndMiles(ele){
 function getDealerDistanceAndPhone(ele){
     const text = ele.querySelector('.static-height-footer').innerText;
     const arr = text.split("\n")
-    return {dealer: arr[0], distance:arr[1], phone:arr[2]}
+    const distance = Number(arr[1].replace(" mi. away",""));
+    return {dealer: arr[0], distance, phone:arr[2]}
 }
 
 function formatAsCSV(items){
-    const headers = ['title', 'trim', 'miles', 'dealer', 'distance', 'phone'];
+    const headers = ['title', 'trim', 'price', 'miles', 'dealer', 'distance', 'phone', 'link'];
     const escape = (val) => {
         if (val === undefined || val === null) return '';
         const str = String(val);
@@ -49,6 +50,11 @@ function copyToClipboard(text){
     });
 }
 
+function getLink(ele){
+    const url = new URL(ele.querySelector('a').href)
+    return {link: `${url.origin}${url.pathname}`}
+}
+
 const divs = getListingDivs();
 
 // generate results
@@ -57,12 +63,15 @@ divs.forEach((ele)=>{
     let item = {
        title: ele.querySelector('h2').innerText,
        ...getTrimAndMiles(ele),
-       ...getDealerDistanceAndPhone(ele)
+       ...getDealerDistanceAndPhone(ele),
+       price: Number(ele.querySelector('div[data-cmp="pricing"]').innerText.replace(/[^0-9.-]/g, '')),
+       // Number(currency.replace(/[^0-9.-]/g, ''))
+       ...getLink(ele)
     }
     items.push(item);
-    console.log(item);
+    // console.log(item);
 });
-
+console.log(items)
 const csv = formatAsCSV(items);
 copyToClipboard(csv);
 console.log(csv);
